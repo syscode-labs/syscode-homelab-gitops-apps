@@ -18,6 +18,7 @@ patches:
   - file: patches/disable-kube-proxy.yaml
   - file: patches/allow-scheduling.yaml
   - file: patches/talos-1.14-compat.yaml
+  - file: patches/oci-lab-dns-resolvers.yaml
   - file: patches/oci-lab-inline-manifests.yaml
 ---
 # omnictl requires ControlPlane and Workers as SEPARATE documents. They were

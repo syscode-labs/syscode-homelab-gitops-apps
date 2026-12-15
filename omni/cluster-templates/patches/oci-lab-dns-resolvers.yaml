@@ -1,0 +1,21 @@
+---
+# Node-level DNS resolvers for oci-lab (Talos 1.14 ResolverConfig).
+#
+# Why: the only upstream so far was the home-LAN router (10.10.210.1) learned
+# through the site-to-site VPN. With the home network down, every lookup on
+# the Talos nodes times out (dns-resolve-cache floods the console with
+# "read udp 10.44.1.x->10.10.210.1:53 i/o timeout"), which also breaks
+# siderolink (Omni), cluster discovery, and CoreDNS upstreams.
+#
+# Cloudflare resolvers serve everything, including lon.syscode.uk (the zone
+# syscode.uk is hosted on Cloudflare and answers even when the host is down).
+# 10.10.210.1 is intentionally NOT listed: Talos hostDNS has no per-domain
+# conditional forwarding, so a LAN-only fallback would be consulted for every
+# lookup and would add a hard timeout to all public resolution while the home
+# link is down. LAN-qualified names resolve again if/when this document lists
+# 10.10.210.1, or at the CoreDNS layer if per-domain forwarding is needed.
+apiVersion: v1alpha1
+kind: ResolverConfig
+nameservers:
+  - address: 1.1.1.1
+  - address: 8.8.8.8
